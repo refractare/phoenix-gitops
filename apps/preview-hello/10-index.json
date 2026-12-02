@@ -1,7 +1,7 @@
 {
  "apiVersion": "v1",
  "data": {
-  "index.html": "<!doctype html><meta charset=utf-8><title>Phoenix GitOps</title><h1>Phoenix GitOps preview OK</h1><p>app: preview-hello</p><p>delivery from the dashboard</p>\n"
+  "index.html": "<!doctype html><meta charset=utf-8><title>Phoenix GitOps</title><h1>Phoenix GitOps preview OK</h1><p>app: preview-hello</p><p>delivery from the dashboard on 8775</p>\n"
  },
  "kind": "ConfigMap",
  "metadata": {
