@@ -3,7 +3,7 @@
  "kind": "Pod",
  "metadata": {
   "annotations": {
-   "phoenix/delivery": "dashboard-8775-2026-12-02"
+   "phoenix/delivery": "plan-k-check-2026-12-02"
   },
   "labels": {
    "app": "preview-hello",
