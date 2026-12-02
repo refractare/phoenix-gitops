@@ -1,0 +1,25 @@
+{
+ "apiVersion": "v1",
+ "kind": "Service",
+ "metadata": {
+  "labels": {
+   "app": "preview-hello",
+   "app.kubernetes.io/part-of": "phoenix-preview"
+  },
+  "name": "preview-hello",
+  "namespace": "apps-preview"
+ },
+ "spec": {
+  "ports": [
+   {
+    "name": "http",
+    "port": 8080,
+    "targetPort": 8080
+   }
+  ],
+  "selector": {
+   "app": "preview-hello"
+  },
+  "type": "ClusterIP"
+ }
+}

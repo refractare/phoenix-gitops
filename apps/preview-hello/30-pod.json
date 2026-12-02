@@ -1,0 +1,87 @@
+{
+ "apiVersion": "v1",
+ "kind": "Pod",
+ "metadata": {
+  "labels": {
+   "app": "preview-hello",
+   "app.kubernetes.io/part-of": "phoenix-preview"
+  },
+  "name": "preview-hello",
+  "namespace": "apps-preview"
+ },
+ "spec": {
+  "automountServiceAccountToken": false,
+  "containers": [
+   {
+    "image": "docker.io/nginxinc/nginx-unprivileged@sha256:209331cfcaec00da781f5b8a38e0d1c0abd00cb2b51e6ad385a30abbbdb04e15",
+    "imagePullPolicy": "IfNotPresent",
+    "name": "web",
+    "ports": [
+     {
+      "containerPort": 8080,
+      "name": "http"
+     }
+    ],
+    "readinessProbe": {
+     "periodSeconds": 5,
+     "tcpSocket": {
+      "port": 8080
+     }
+    },
+    "resources": {
+     "limits": {
+      "cpu": "100m",
+      "memory": "64Mi"
+     },
+     "requests": {
+      "cpu": "10m",
+      "memory": "16Mi"
+     }
+    },
+    "securityContext": {
+     "allowPrivilegeEscalation": false,
+     "capabilities": {
+      "drop": [
+       "ALL"
+      ]
+     },
+     "readOnlyRootFilesystem": true
+    },
+    "volumeMounts": [
+     {
+      "mountPath": "/usr/share/nginx/html/index.html",
+      "name": "index",
+      "readOnly": true,
+      "subPath": "index.html"
+     },
+     {
+      "mountPath": "/tmp",
+      "name": "tmp"
+     }
+    ]
+   }
+  ],
+  "securityContext": {
+   "runAsGroup": 101,
+   "runAsNonRoot": true,
+   "runAsUser": 101,
+   "seccompProfile": {
+    "type": "RuntimeDefault"
+   }
+  },
+  "volumes": [
+   {
+    "configMap": {
+     "name": "preview-hello-index"
+    },
+    "name": "index"
+   },
+   {
+    "emptyDir": {
+     "sizeLimit": "16Mi"
+    },
+    "name": "tmp"
+   }
+  ]
+ }
+}

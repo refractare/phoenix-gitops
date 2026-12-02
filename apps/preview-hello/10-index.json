@@ -1,0 +1,15 @@
+{
+ "apiVersion": "v1",
+ "data": {
+  "index.html": "<!doctype html><meta charset=utf-8><title>Phoenix GitOps</title><h1>Phoenix GitOps preview OK</h1><p>app: preview-hello</p><p>first sync</p>\n"
+ },
+ "kind": "ConfigMap",
+ "metadata": {
+  "labels": {
+   "app": "preview-hello",
+   "app.kubernetes.io/part-of": "phoenix-preview"
+  },
+  "name": "preview-hello-index",
+  "namespace": "apps-preview"
+ }
+}
